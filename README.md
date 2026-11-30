@@ -1,7 +1,7 @@
 # Buku Service AC – Kaos Polos Jaya
 
 Program untuk mencatat AC di setiap lokasi (Kedinding, Pakuwon City, Pucang, Wiyung, Sidoarjo),
-riwayat service, dan **pengingat bersihkan AC paling lama 3 bulan sekali**.
+riwayat service, dan **pengingat bersihkan AC** (bisa diatur 1, 2, 3 atau 6 bulan sekali).
 Berjalan di Cloudflare (Pages + D1), bisa dibuka di HP dan laptop, dan bisa dipasang di HP seperti aplikasi.
 
 ## Panduan singkat untuk pemakai
@@ -18,7 +18,7 @@ Berjalan di Cloudflare (Pages + D1), bisa dibuka di HP dan laptop, dan bisa dipa
 Di iPhone, buka di Safari, ketuk Bagikan lalu **Add to Home Screen**.
 
 ### Aturan jadwal bersihkan
-- Setiap AC dibersihkan paling lama tiap 3 bulan. Per AC bisa diatur 1, 2 atau 3 bulan.
+- Per AC bisa diatur dibersihkan tiap 1, 2, 3 atau 6 bulan (bawaan 3 bulan).
 - Jadwal berikutnya = tanggal **Pasang** atau **Bersihkan / cuci AC** terakhir + jadwal bulan.
 - Isi freon, perbaikan, ganti sparepart dan cek tidak mengubah jadwal bersihkan.
 - **Bongkar** membuat AC tidak aktif (tidak diingatkan lagi).
