@@ -6,9 +6,8 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "buku-service-ac"
-# Ganti dengan "database_id" yang muncul setelah menjalankan:
-#   npx wrangler d1 create buku-service-ac
-database_id = "GANTI-DENGAN-DATABASE-ID"
+# Database D1 milik Kaos Polos Jaya (dibuat dengan: npx wrangler d1 create buku-service-ac)
+database_id = "adb11963-513e-4315-85d3-a76affc8af9b"
 migrations_dir = "migrations"
 
 # Nilai berikut BUKAN rahasia; atur di dashboard Cloudflare > Pages > Settings > Variables:
