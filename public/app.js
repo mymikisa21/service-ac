@@ -113,6 +113,7 @@ import * as L from "./logika.js";
     var u = unitById(r.unitId) || { kode: "(AC terhapus)", lokasi: "" };
     return "<li><div class=\"when\">" + L.formatTanggal(r.tanggal) + (r.teknisi ? " · " + esc(r.teknisi) : "") + "</div>" +
       "<div><b>" + esc(r.tindakan) + "</b>" + (tanpaUnit === true ? "" : ' <span class="mono small">' + esc(u.kode) + '</span> <span class="muted small">' + esc(u.lokasi) + "</span>") +
+      (r.sisaFreon != null ? ' · <span class="mono small">Freon ' + esc(L.formatFreon(r.sisaFreon)) + "</span>" : "") +
       (Number(r.biaya) ? ' · <span class="mono small">' + L.formatRupiah(r.biaya) + "</span>" : "") + "</div>" +
       (r.catatan ? '<div class="muted small">' + esc(r.catatan) + "</div>" : "") + "</li>";
   }
@@ -154,6 +155,7 @@ import * as L from "./logika.js";
       '<div class="grid2"><label class="f">Tanggal<input id="c-tanggal" type="date" max="' + L.tanggalIso() + '" value="' + L.tanggalIso() + '" required></label>' +
       '<label class="f">Nama teknisi / petugas<input id="c-teknisi" type="text" maxlength="60" autocomplete="off" list="dl-teknisi" placeholder="cth. Pak Budi"></label></div>' +
       '<datalist id="dl-teknisi">' + teknisiList().map(function (t) { return "<option value=\"" + esc(t) + "\">"; }).join("") + "</datalist>" +
+      '<label class="f">Sisa freon (psi) <small>Hasil ukur manometer. Kosongkan bila tidak diukur</small><input id="c-freon" type="text" inputmode="decimal" placeholder="cth. 70"></label>' +
       '<label class="f">Biaya (Rp) <small>Kosongkan bila gratis / garansi</small><input id="c-biaya" type="text" inputmode="numeric" placeholder="cth. 150000"></label>' +
       '<label class="f">Catatan <small>Kerusakan, sparepart yang diganti, keluhan, dll.</small><textarea id="c-catatan" maxlength="500"></textarea></label>' +
       '<div id="c-err"></div><button class="btn primary block" type="submit" id="c-simpan">Simpan catatan</button></form>';
@@ -176,10 +178,10 @@ import * as L from "./logika.js";
       '<select id="r-bulan" aria-label="Filter bulan"><option value="">Semua bulan</option>' + bulan.map(function (b) { return '<option value="' + b + '"' + (b === f.bulan ? " selected" : "") + ">" + namaBulan(b) + "</option>"; }).join("") + "</select></div>";
     h += '<div class="row spread panel"><span class="muted">' + list.length + " catatan</span><span>Total biaya <b class=\"mono\">" + L.formatRupiah(L.totalBiaya(list)) + "</b></span></div>";
     if (!list.length) return h + '<div class="panel empty">Belum ada catatan' + (f.unit || f.bulan ? " untuk pilihan ini" : "") + ".</div></div>";
-    h += '<div class="tablebox"><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Lokasi</th><th>Tindakan</th><th>Teknisi</th><th class="num">Biaya</th><th>Catatan</th>' + (bisa("hapusRiwayat") ? "<th></th>" : "") + "</tr></thead><tbody>" +
+    h += '<div class="tablebox"><table><thead><tr><th>Tanggal</th><th>Kode</th><th>Lokasi</th><th>Tindakan</th><th>Teknisi</th><th class="num">Sisa freon</th><th class="num">Biaya</th><th>Catatan</th>' + (bisa("hapusRiwayat") ? "<th></th>" : "") + "</tr></thead><tbody>" +
       list.map(function (r) {
         var u = unitById(r.unitId) || { kode: "(terhapus)", lokasi: "" };
-        return "<tr><td style=\"white-space:nowrap\">" + L.formatTanggal(r.tanggal) + '</td><td class="mono">' + esc(u.kode) + "</td><td>" + esc(u.lokasi) + "</td><td>" + esc(r.tindakan) + "</td><td>" + esc(r.teknisi || "-") + '</td><td class="num">' + (Number(r.biaya) ? L.formatRupiah(r.biaya) : "-") + "</td><td>" + esc(r.catatan || "") + "</td>" +
+        return "<tr><td style=\"white-space:nowrap\">" + L.formatTanggal(r.tanggal) + '</td><td class="mono">' + esc(u.kode) + "</td><td>" + esc(u.lokasi) + "</td><td>" + esc(r.tindakan) + "</td><td>" + esc(r.teknisi || "-") + '</td><td class="num" style="white-space:nowrap">' + (r.sisaFreon != null ? esc(L.formatFreon(r.sisaFreon)) : "-") + '</td><td class="num">' + (Number(r.biaya) ? L.formatRupiah(r.biaya) : "-") + "</td><td>" + esc(r.catatan || "") + "</td>" +
           (bisa("hapusRiwayat") ? '<td><button class="btn ghost" data-del-r="' + esc(r.id) + '" aria-label="Hapus catatan">Hapus</button></td>' : "") + "</tr>";
       }).join("") + "</tbody></table></div></div>";
     return h;
@@ -330,7 +332,7 @@ import * as L from "./logika.js";
 
   async function simpanRiwayat() {
     var pilih = document.querySelector('input[name="c-tindakan"]:checked');
-    var r = { unitId: val("c-unit"), tanggal: val("c-tanggal"), tindakan: pilih ? pilih.value : "", teknisi: val("c-teknisi").trim().slice(0, 60), biaya: L.bacaRupiah(val("c-biaya")), catatan: val("c-catatan").trim() };
+    var r = { unitId: val("c-unit"), tanggal: val("c-tanggal"), tindakan: pilih ? pilih.value : "", teknisi: val("c-teknisi").trim().slice(0, 60), biaya: L.bacaRupiah(val("c-biaya")), sisaFreon: L.bacaFreon(val("c-freon")), catatan: val("c-catatan").trim() };
     var errs = L.validasiRiwayat(r, L.tanggalIso());
     showErrors("c-err", errs); if (errs.length) return;
     var btn = document.getElementById("c-simpan"); btn.disabled = true; btn.textContent = "Menyimpan…";

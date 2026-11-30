@@ -5,7 +5,7 @@
  *   POST   /api/units           tambah AC            (admin)
  *   PUT    /api/units/:id       ubah AC              (admin)
  *   DELETE /api/units/:id       hapus AC tanpa riwayat (supervisor)
- *   POST   /api/riwayat         catat service        (semua karyawan)
+ *   POST   /api/riwayat         catat service, termasuk sisa freon (semua karyawan)
  *   DELETE /api/riwayat/:id     hapus catatan        (admin)
  */
 import * as L from "../public/logika.js";
@@ -46,7 +46,7 @@ const keUnit = (r) => ({
 });
 const keRiwayat = (r) => ({
   id: r.id, unitId: r.unit_id, tanggal: r.tanggal, tindakan: r.tindakan, teknisi: r.teknisi,
-  biaya: r.biaya, catatan: r.catatan, dibuat: r.dibuat, dibuatOleh: r.dibuat_oleh,
+  biaya: r.biaya, sisaFreon: r.sisa_freon == null ? null : r.sisa_freon, catatan: r.catatan, dibuat: r.dibuat, dibuatOleh: r.dibuat_oleh,
 });
 
 async function semuaUnit(db) {
@@ -143,6 +143,7 @@ export async function handle(request, env, deps = {}) {
           tindakan: teks(b.tindakan, 40),
           teknisi: teks(b.teknisi, 60),
           biaya: b.biaya === "" || b.biaya == null ? 0 : (Number.isFinite(Number(b.biaya)) ? Math.round(Number(b.biaya)) : null),
+          sisaFreon: typeof b.sisaFreon === "number" ? b.sisaFreon : L.bacaFreon(b.sisaFreon),
           catatan: String(b.catatan == null ? "" : b.catatan).trim(),
         };
         const err = L.validasiRiwayat(r, hariIni);
@@ -150,8 +151,8 @@ export async function handle(request, env, deps = {}) {
         if (err.length) return gagal(400, "Catatan belum benar.", err);
         const rid = idBaru();
         await db.prepare(
-          "INSERT INTO riwayat (id, unit_id, tanggal, tindakan, teknisi, biaya, catatan, dibuat, dibuat_oleh) VALUES (?,?,?,?,?,?,?,?,?)",
-        ).bind(rid, r.unitId, r.tanggal, r.tindakan, r.teknisi, r.biaya, r.catatan, Date.now(), user.email).run();
+          "INSERT INTO riwayat (id, unit_id, tanggal, tindakan, teknisi, biaya, sisa_freon, catatan, dibuat, dibuat_oleh) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        ).bind(rid, r.unitId, r.tanggal, r.tindakan, r.teknisi, r.biaya, r.sisaFreon, r.catatan, Date.now(), user.email).run();
         return json({ id: rid }, 201);
       }
       if (metode === "DELETE" && id) {
