@@ -10,7 +10,7 @@ Berjalan di Cloudflare (Pages + D1), bisa dibuka di HP dan laptop, dan bisa dipa
 2. **Beranda**: pilih lokasi di baris atas atau *Semua lokasi*.
    - Kotak kuning **Pengingat bersihkan AC** muncul bila ada AC yang lewat jadwal (merah) atau jatuh tempo dalam 14 hari (kuning).
    - Selesai membersihkan, tekan **Sudah dibersihkan hari ini**. Jadwal berikutnya otomatis mundur.
-3. **Catat service** (tombol hijau): pilih AC, tindakan, tanggal, teknisi, biaya, catatan, lalu **Simpan**.
+3. **Catat service** (tombol hijau): pilih AC, tindakan, tanggal, teknisi, sisa freon (psi, boleh kosong), biaya, catatan, lalu **Simpan**.
 4. **Daftar AC**: cari AC, lalu ketuk kartunya untuk melihat seluruh riwayat AC itu.
 5. **Riwayat**: saring per AC atau per bulan. **Unduh Excel (CSV)** untuk laporan atau cadangan.
 

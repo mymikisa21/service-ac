@@ -99,8 +99,11 @@ test("karyawan boleh mencatat service tapi tidak boleh tambah/hapus", async () =
   const env = envBaru();
   const { data: { id } } = await panggil(env, "POST", "/api/units", { body: AC });
   assert.equal((await panggil(env, "POST", "/api/units", { email: "teknisi@kpj.id", body: { ...AC, kode: "X" } })).status, 403);
-  const c = await panggil(env, "POST", "/api/riwayat", { email: "teknisi@kpj.id", body: { unitId: id, tanggal: HARI_INI, tindakan: "Bersihkan / cuci AC", teknisi: "Budi", biaya: 150000, catatan: "Filter kotor" } });
+  const c = await panggil(env, "POST", "/api/riwayat", { email: "teknisi@kpj.id", body: { unitId: id, tanggal: HARI_INI, tindakan: "Bersihkan / cuci AC", teknisi: "Budi", biaya: 150000, sisaFreon: "68", catatan: "Filter kotor" } });
   assert.equal(c.status, 201);
+  const tersimpan = (await panggil(env, "GET", "/api/data")).data.riwayat.find((r) => r.id === c.data.id);
+  assert.equal(tersimpan.sisaFreon, 68);
+  assert.equal((await panggil(env, "POST", "/api/riwayat", { body: { unitId: id, tanggal: HARI_INI, tindakan: "Isi freon", sisaFreon: "banyak" } })).status, 400);
   assert.equal((await panggil(env, "DELETE", "/api/riwayat/" + c.data.id, { email: "teknisi@kpj.id" })).status, 403);
   assert.equal((await panggil(env, "DELETE", "/api/riwayat/" + c.data.id, { email: "admin@kpj.id" })).status, 200);
 });

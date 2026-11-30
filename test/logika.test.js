@@ -68,6 +68,19 @@ test("validasi riwayat", () => {
   assert.equal(L.validasiRiwayat({ ...ok, tanggal: "2026-12-01" }, "2026-11-30").length, 1);
   assert.equal(L.validasiRiwayat({ ...ok, biaya: null }, "2026-11-30").length, 1);
   assert.equal(L.validasiRiwayat({ ...ok, tindakan: "Lain" }, "2026-11-30").length, 1);
+  assert.deepEqual(L.validasiRiwayat({ ...ok, sisaFreon: 70 }, "2026-11-30"), []);
+  assert.deepEqual(L.validasiRiwayat({ ...ok, sisaFreon: null }, "2026-11-30"), []);
+  assert.equal(L.validasiRiwayat({ ...ok, sisaFreon: NaN }, "2026-11-30").length, 1);
+  assert.equal(L.validasiRiwayat({ ...ok, sisaFreon: -5 }, "2026-11-30").length, 1);
+});
+
+test("baca dan tampilkan sisa freon", () => {
+  assert.equal(L.bacaFreon(""), null);
+  assert.equal(L.bacaFreon("70"), 70);
+  assert.equal(L.bacaFreon("65,5 psi"), 65.5);
+  assert.ok(Number.isNaN(L.bacaFreon("banyak")));
+  assert.equal(L.formatFreon(65.5), "65,5 psi");
+  assert.equal(L.formatFreon(null), "");
 });
 
 test("CSV: urut terbaru dulu, aman untuk Excel", () => {

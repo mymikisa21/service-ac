@@ -115,8 +115,22 @@ function validasiRiwayat(r, hariIni) {
   else if (r.tanggal > hariIni) e.push("Tanggal tidak boleh di masa depan.");
   if (TINDAKAN.indexOf(r.tindakan) < 0) e.push("Pilih tindakan.");
   if (r.biaya === null || r.biaya < 0) e.push("Biaya harus angka, contoh 150000.");
+  if (r.sisaFreon !== null && r.sisaFreon !== undefined && !(r.sisaFreon >= 0 && r.sisaFreon <= 1000)) e.push("Sisa freon harus angka psi, contoh 70.");
   if ((r.catatan || "").length > 500) e.push("Catatan maksimal 500 huruf.");
   return e;
+}
+
+// Sisa freon dalam psi: "" -> null (tidak diukur), "65,5" -> 65.5, teks lain -> NaN
+function bacaFreon(s) {
+  if (s === undefined || s === null) return null;
+  var t = String(s).replace(/psi/i, "").replace(/\s/g, "").replace(",", ".");
+  if (t === "") return null;
+  if (!/^\d+(\.\d+)?$/.test(t)) return NaN;
+  return Math.round(Number(t) * 10) / 10;
+}
+
+function formatFreon(v) {
+  return v === null || v === undefined || v === "" ? "" : String(v).replace(".", ",") + " psi";
 }
 
 function totalBiaya(list) {
@@ -133,10 +147,10 @@ function csvSel(v) {
 function buatCsv(units, riwayat) {
   var peta = {};
   units.forEach(function (u) { peta[u.id] = u; });
-  var baris = [["tanggal", "kode barang", "lokasi", "merk ac", "besar ac", "tindakan", "teknisi", "biaya", "catatan"]];
+  var baris = [["tanggal", "kode barang", "lokasi", "merk ac", "besar ac", "tindakan", "teknisi", "sisa freon (psi)", "biaya", "catatan"]];
   urutRiwayat(riwayat).forEach(function (r) {
     var u = peta[r.unitId] || {};
-    baris.push([r.tanggal, u.kode, u.lokasi, u.merk, u.pk, r.tindakan, r.teknisi, Number(r.biaya) || 0, r.catatan]);
+    baris.push([r.tanggal, u.kode, u.lokasi, u.merk, u.pk, r.tindakan, r.teknisi, r.sisaFreon == null ? "" : r.sisaFreon, Number(r.biaya) || 0, r.catatan]);
   });
   return "﻿" + baris.map(function (b) { return b.map(csvSel).join(","); }).join("\r\n");
 }
@@ -175,6 +189,8 @@ export {
   formatTanggal,
   formatRupiah,
   bacaRupiah,
+  bacaFreon,
+  formatFreon,
   urutRiwayat,
   statusUnit,
   validasiUnit,
