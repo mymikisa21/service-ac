@@ -1,6 +1,6 @@
 /* Service worker: membuat aplikasi bisa dipasang di HP dan tampilannya tetap terbuka
  * walau sinyal lemah. Data (/api) TIDAK pernah disimpan di sini: selalu diambil dari server. */
-const VERSI = "service-ac-v1";
+const VERSI = "service-ac-v2";
 const FILE_INTI = ["/", "/index.html", "/style.css", "/app.js", "/logika.js", "/manifest.webmanifest", "/ikon-192.png"];
 
 self.addEventListener("install", (e) => {
