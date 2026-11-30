@@ -1,0 +1,20 @@
+{
+  "name": "buku-service-ac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buku Service AC Kaos Polos Jaya: catatan unit AC, riwayat service dan pengingat bersihkan AC.",
+  "type": "module",
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.js",
+    "dev": "wrangler pages dev public --d1 DB --binding DEV_MODE=1",
+    "db:migrate:lokal": "wrangler d1 migrations apply buku-service-ac --local",
+    "db:migrate": "wrangler d1 migrations apply buku-service-ac --remote",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}
