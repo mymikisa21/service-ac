@@ -96,12 +96,14 @@ test("CSV: urut terbaru dulu, aman untuk Excel", () => {
   assert.ok(baris[1].endsWith("\"'=HACK, kotor\""));
 });
 
-test("jadwal bersihkan tidak boleh lebih dari 3 bulan", () => {
+test("jadwal bersihkan: pilihan 1, 2, 3 atau 6 bulan", () => {
   const base = { kode: "A", lokasi: "a", merk: "b", pk: "1 pk" };
   assert.equal(L.validasiUnit({ ...base, intervalBulan: 4 }, []).length, 1);
+  assert.equal(L.validasiUnit({ ...base, intervalBulan: 12 }, []).length, 1);
   assert.deepEqual(L.validasiUnit({ ...base, intervalBulan: 2 }, []), []);
-  // data lama dengan interval 6 tetap diingatkan tiap 3 bulan
-  assert.equal(L.statusUnit({ intervalBulan: 6, tanggalPasang: "2026-09-19" }, [], "2026-11-30").jatuhTempo, "2026-12-19");
+  assert.deepEqual(L.validasiUnit({ ...base, intervalBulan: 6 }, []), []);
+  assert.equal(L.statusUnit({ intervalBulan: 6, tanggalPasang: "2026-09-19" }, [], "2026-11-30").jatuhTempo, "2027-03-19");
+  assert.equal(L.statusUnit({ intervalBulan: 12, tanggalPasang: "2026-09-19" }, [], "2026-11-30").jatuhTempo, "2027-03-19");
   assert.equal(L.statusUnit({ intervalBulan: 2, tanggalPasang: "2026-09-19" }, [], "2026-11-30").jatuhTempo, "2026-11-19");
 });
 

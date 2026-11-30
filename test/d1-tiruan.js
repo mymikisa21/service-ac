@@ -8,7 +8,8 @@ export function buatD1({ dataAwal = false } = {}) {
   const dir = new URL("../migrations/", import.meta.url);
   for (const f of readdirSync(dir).sort()) {
     if (!dataAwal && f.includes("data_awal")) continue;
-    sql.exec(readFileSync(new URL(f, dir), "utf8"));
+    // D1 menjalankan tiap file migrasi dalam satu transaksi (perlu untuk PRAGMA defer_foreign_keys)
+    sql.exec("BEGIN; " + readFileSync(new URL(f, dir), "utf8") + "\nCOMMIT;");
   }
   const stmt = (q, args = []) => ({
     bind: (...a) => stmt(q, a),

@@ -4,7 +4,8 @@
 var TINDAKAN = ["Pasang", "Bersihkan / cuci AC", "Isi freon", "Perbaikan", "Ganti sparepart", "Cek / pemeriksaan", "Pindah lokasi", "Bongkar"];
 // Hanya pasang dan bersihkan yang menghitung ulang jadwal bersihkan berikutnya.
 var RESET_JADWAL = ["Pasang", "Bersihkan / cuci AC"];
-var MAKS_BULAN = 3; // AC wajib dibersihkan minimal 3 bulan sekali
+var MAKS_BULAN = 6; // jadwal bersihkan paling lama 6 bulan sekali
+var PILIHAN_BULAN = [1, 2, 3, 6]; // pilihan jadwal bersihkan per AC (bulan)
 var LOKASI_TETAP = ["Kedinding", "Pakuwon City", "Pucang", "Wiyung", "Sidoarjo"];
 var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
@@ -102,7 +103,7 @@ function validasiUnit(u, semuaUnit, idSendiri) {
   if (!(u.merk || "").trim()) e.push("Merk AC wajib diisi.");
   if (!(u.pk || "").trim()) e.push("Besar AC (PK) wajib diisi.");
   var iv = Number(u.intervalBulan);
-  if (!(iv >= 1 && iv <= MAKS_BULAN && Math.floor(iv) === iv)) e.push("Jadwal bersihkan harus 1 sampai " + MAKS_BULAN + " bulan sekali.");
+  if (PILIHAN_BULAN.indexOf(iv) < 0) e.push("Jadwal bersihkan harus " + PILIHAN_BULAN.join(", ").replace(/, (\d+)$/, " atau $1") + " bulan sekali.");
   if (u.tanggalPasang && !validTanggal(u.tanggalPasang)) e.push("Tanggal pasang tidak valid.");
   return e;
 }
@@ -181,6 +182,7 @@ export {
   grupLokasi,
   TINDAKAN,
   MAKS_BULAN,
+  PILIHAN_BULAN,
   RESET_JADWAL,
   tanggalIso,
   validTanggal,

@@ -88,9 +88,9 @@ test("tambah AC: lokasi dirapikan, tanggal pasang jadi riwayat, kode tidak boleh
   assert.match(dobel.data.rincian[0], /sudah dipakai/);
 });
 
-test("validasi AC di server: wajib isi, maksimal 3 bulan, tanggal tidak di masa depan", async () => {
+test("validasi AC di server: wajib isi, jadwal hanya 1/2/3/6 bulan, tanggal tidak di masa depan", async () => {
   const env = envBaru();
-  const r = await panggil(env, "POST", "/api/units", { body: { kode: "", lokasi: "", merk: "", pk: "", intervalBulan: 6, tanggalPasang: "2026-12-25" } });
+  const r = await panggil(env, "POST", "/api/units", { body: { kode: "", lokasi: "", merk: "", pk: "", intervalBulan: 4, tanggalPasang: "2026-12-25" } });
   assert.equal(r.status, 400);
   assert.equal(r.data.rincian.length, 6);
 });
@@ -121,10 +121,10 @@ test("validasi catatan service di server", async () => {
 test("ubah AC dan hapus AC hanya bila belum ada riwayat (supervisor)", async () => {
   const env = envBaru();
   const { data: { id } } = await panggil(env, "POST", "/api/units", { body: { ...AC, tanggalPasang: "" } });
-  assert.equal((await panggil(env, "PUT", "/api/units/" + id, { email: "admin@kpj.id", body: { ...AC, lokasi: "sidoarjo", intervalBulan: 2 } })).status, 200);
+  assert.equal((await panggil(env, "PUT", "/api/units/" + id, { email: "admin@kpj.id", body: { ...AC, lokasi: "sidoarjo", intervalBulan: 6 } })).status, 200);
   const u = (await panggil(env, "GET", "/api/data")).data.units[0];
   assert.equal(u.lokasi, "Sidoarjo");
-  assert.equal(u.intervalBulan, 2);
+  assert.equal(u.intervalBulan, 6);
   assert.equal((await panggil(env, "DELETE", "/api/units/" + id, { email: "admin@kpj.id" })).status, 403);
   await panggil(env, "POST", "/api/riwayat", { body: { unitId: id, tanggal: HARI_INI, tindakan: "Cek / pemeriksaan" } });
   assert.equal((await panggil(env, "DELETE", "/api/units/" + id)).status, 409);
