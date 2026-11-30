@@ -1,0 +1,19 @@
+# Konfigurasi Cloudflare Pages untuk Buku Service AC
+name = "buku-service-ac"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "buku-service-ac"
+# Ganti dengan "database_id" yang muncul setelah menjalankan:
+#   npx wrangler d1 create buku-service-ac
+database_id = "GANTI-DENGAN-DATABASE-ID"
+migrations_dir = "migrations"
+
+# Nilai berikut BUKAN rahasia; atur di dashboard Cloudflare > Pages > Settings > Variables:
+#   ACCESS_TEAM_DOMAIN  contoh: kaospolosjaya.cloudflareaccess.com
+#   ACCESS_AUD          "Application Audience (AUD) Tag" dari aplikasi Cloudflare Access
+#   SUPERVISOR_EMAILS   email supervisor, pisahkan dengan koma
+#   ADMIN_EMAILS        email admin, pisahkan dengan koma
+# Email lain yang lolos login Cloudflare Access dianggap karyawan.

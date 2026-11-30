@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buku Service AC</title>
+<meta name="description" content="Catatan unit AC, riwayat service dan pengingat bersihkan AC Kaos Polos Jaya.">
+<meta name="theme-color" content="#0B6E79">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Service AC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="navwrap">
+<nav class="tabs" aria-label="Menu utama">
+  <a href="#beranda" data-view="beranda"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Beranda</a>
+  <a href="#ac" data-view="ac"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 11h12M7 17v2M12 17v3M17 17v2"/></svg></span>Daftar AC</a>
+  <a href="#riwayat" data-view="riwayat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Riwayat</a>
+  <a href="#catat" data-view="catat" class="cta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Catat service</a>
+</nav>
+</div>
+
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--accent)"/><rect x="7" y="10" width="20" height="9" rx="2" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><path d="M10 23v2M17 23v3M24 23v2" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><h1>Buku Service AC</h1><div class="sync" id="sync">Menghubungkan data…</div></div>
+    </div>
+    <div class="saya" id="saya"></div>
+  </header>
+  <div id="notice"></div>
+  <section id="view"></section>
+</main>
+<div id="sheet-root"></div>
+<div id="toast-root"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
